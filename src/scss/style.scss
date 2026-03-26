@@ -1,0 +1,176 @@
+@use "sass:color";
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap');
+
+// Color Palette
+$color-white: #fafafa;
+$color-dark: #222;
+$color-accent: #ffc570;
+$color-primary: #547792;
+$color-light: #8981c8;
+$color-muted: #999;
+
+// Typography
+$font-family: "Merriweather", serif;
+$font-size-base: 16px;
+$line-height-base: 1.3;
+
+html, body {
+   font-size: $font-size-base;
+   line-height: $line-height-base;
+   color: $color-dark;
+   background-color: $color-white;
+}
+
+// Typography Elements
+p, span {
+   color: $color-dark;
+}
+
+h1, h2, h3, h4, h5, h6 {
+   color: $color-primary;
+   margin-bottom: 0.5rem;
+}
+
+// Containers
+section {
+   padding: 2rem;
+   background-color: $color-white;
+}
+
+.theme-bg-primary {
+   background-color: $color-primary;
+   color: $color-white;
+}
+
+.theme-bg-light {
+   background-color: $color-light;
+   color: $color-dark;
+}
+
+.theme-bg-accent {
+   background-color: $color-accent;
+   color: $color-dark;
+}
+
+.theme-text-white {
+   color: $color-white;
+}
+
+.theme-text-muted {
+   color: $color-muted;
+}
+
+// Button Styles
+%main-button {
+   padding: 0.75rem 1.5rem;
+   border: none;
+   background-color: $color-primary;
+   color: $color-white;
+   font-weight: 500;
+   cursor: pointer;
+   transition: background-color 0.3s ease;
+
+   &:hover {
+      background-color: $color-accent;
+      color: $color-dark;
+   }
+
+   &:active {
+      background-color: color.adjust($color-primary, $lightness: 10%);
+   }
+}
+
+.theme-main-button {
+   @extend %main-button;
+   color: $color-white;
+   border-radius: 0px;
+}
+
+button {
+   @extend %main-button;
+   font-family: $font-family;
+   color: $color-white;
+   border-radius: 4px;
+}
+
+// Lists
+ol, ul {
+   margin-left: 1.5rem;
+   color: $color-dark;
+
+   li {
+      margin-bottom: 0.5rem;
+   }
+}
+
+// vuetify row and column containers
+v-row {
+   v-col {
+      v-card {
+         v-card-item {
+            p {
+               font-size: 0.75rem;
+               color: $color-muted;
+            }
+         }
+      }
+   }
+}
+// Images
+img {
+   height: auto;
+}
+
+// Table Styles
+table {
+   width: 100%;
+   border-collapse: collapse;
+   margin: 1rem 0;
+   background-color: $color-white;
+
+   thead {
+      background-color: $color-primary;
+      color: $color-white;
+   }
+
+   td, th {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid $color-light;
+   }
+
+   tbody tr:hover {
+      background-color: $color-light;
+   }
+}
+
+// Header
+header {
+   background-color: $color-primary;
+   color: $color-white;
+}
+
+// Aside
+aside {
+   background-color: $color-light;
+   border-left: 4px solid $color-primary;
+}
+
+// Customized Text
+.themed-text {
+   font-family: $font-family;
+   color: $color-primary;
+
+   &.accent {
+      color: $color-accent;
+   }
+
+   &.dark {
+      color: $color-dark;
+   }
+
+   .card-title-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+   }
+}
